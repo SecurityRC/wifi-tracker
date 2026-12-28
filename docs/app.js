@@ -101,10 +101,15 @@ const count=(L,k)=>Object.entries(L.reduce((o,x)=>(o[x[k]]=(o[x[k]]||0)+1,o),{})
 function drawHelp(){const L=tallies(),t=day(Date.now()),T=L.filter(x=>day(x.at)===t),ok=L.filter(x=>x.ok).length;$('hs').innerHTML=`<span><b>${T.length}</b>helped today</span><span><b>${L.length}</b>in total</span><span><b>${L.length?Math.round(ok/L.length*100)+'%':'–'}</b>connected</span>`;
  const bars=(h,C)=>{const m=C[0]?.[1]||1;return`<h3>${h}</h3>`+C.map(([n,c])=>`<div class="hb"><span>${esc(n)}</span><i style="width:${c/m*100}%"></i><b>${c}</b></div>`).join('')};$('hb').innerHTML=L.length?bars('Where they get stuck',count(L,'k'))+'<br>'+bars('Languages',count(L,'lang')):'';
  $('hu').hidden=!mine().e.length;const s=latest();$('spl').textContent=s?`Last check ${when(s.at)}${s.by?' by '+s.by:''}: ${s.langs?'languages offered are '+s.langs:'no languages listed'}.`:'Do this once on site. It tells us which languages need extra help.'}
-let tab=LS.get('tab','map');
-function draw(){index();status();drawMap();if(tab==='rooms')drawRooms();if(tab==='issues')drawIssues();if(tab==='help')drawHelp();if(tab==='report')drawReport();if(cur&&$('dlg').open)live()}
-function go(t){tab=role==='helper'?'help':['map','rooms','issues','help','report'].includes(t)?t:'map';LS.set('tab',tab);document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==tab);document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));draw();if(tab==='map')w?lay():home()}
-document.querySelector('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.tab)};
+let tab='home';
+const TT={home:'Wi-Fi tracker',map:'Map',rooms:'Rooms',issues:'Problems',help:'Delegates',report:'Report'};
+function drawHome(){const T=P.filter(p=>p.n),o=Object.values(S.issues).filter(i=>i.st!=='fixed').length,a=attention().filter(x=>x[0]<4).length,L=tallies().filter(x=>day(x.at)===day(Date.now())).length;
+ $('h_test').textContent=T.length?T.filter(p=>rd[p.id]).length+' of '+T.length+' spots tested':'Pick where you are';$('h_help').textContent=L+' helped today';$('h_issues').textContent=o?o+' open':'None open';$('h_rooms').textContent=P.filter(p=>p.label).length+' labeled';$('h_report').textContent=a?a+(a===1?' thing':' things')+' to look at':'Nothing right now'}
+function where(){cur={kind:'where'};const T=P.filter(p=>p.n||p.custom);sheet('Where are you?','Pick the closest spot',T.length?`<div class="list">${T.map(p=>`<button class="item" data-spot="${esc(p.id)}"><span><b>${esc(p.label?p.label+', '+p.name:title(p))}</b></span>${tag(now(p))||'<span class="tag none">Not tested</span>'}</button>`).join('')}</div><button data-a="onmap">Show me the map</button>`:'<p>There is no floor plan yet. An admin can add one from the name button at the top.</p>')}
+function draw(){index();status();drawMap();if(tab==='home')drawHome();if(tab==='rooms')drawRooms();if(tab==='issues')drawIssues();if(tab==='help')drawHelp();if(tab==='report')drawReport();if(cur&&$('dlg').open)live()}
+function go(t){tab=role==='helper'?'help':TT[t]?t:'home';$('back').hidden=tab==='home';$('ht').textContent=TT[tab];document.querySelectorAll('main>section').forEach(s=>s.hidden=s.id!==tab);draw();if(tab==='map')w?lay():home()}
+$('home').onclick=e=>{const b=e.target.closest('[data-tab]');if(b){if(b.dataset.tab==='rooms')$('rf').value='all';go(b.dataset.tab)}};$('back').onclick=()=>go('home');$('test').onclick=where;
+$('home').querySelector('[data-install]').onclick=()=>NET.install(h=>{cur={kind:'how'};sheet('Add to your Home Screen','',h)});
 $('rq').oninput=$('rf').onchange=drawRooms;
 document.querySelector('main').addEventListener('click',e=>{const b=e.target.closest('.item');if(!b)return;if(b.dataset.i)issue(b.dataset.i);else if(b.dataset.p)open(b.dataset.p)});
 
@@ -125,11 +130,11 @@ function open(id,part='wifi',edit){const p=byId[id];if(!p)return;cur={id,part,ed
  const dr=edit?{...S.readings[edit]}:LS.get('dr.'+id,{}),v=k=>esc(dr[k]??'');
  sheet(p.label||title(p),[p.label?title(p):'',p.first?'Check first':'',p.busy?'Shaded on the venue map, may be another event':''].filter(Boolean).join(' · '),
  `<div class="seg" style="justify-self:start"><button data-part="wifi" aria-pressed="${part==='wifi'}">Wi-Fi reading</button><button data-part="room" aria-pressed="${part==='room'}">Room details</button></div>`+
- (part==='wifi'?`<form id="rf1"><h3>${edit?'Edit reading':'New reading'}</h3>${fs('Did it connect?',chips('conn',YN,dr.conn))}${fs('Signal',chips('sig',[['none','None'],['weak','Weak'],['ok','OK'],['strong','Strong']],dr.sig))}
+ (part==='wifi'?`${edit?'':`<div class="quick" role="group" aria-label="How is the Wi-Fi here?"><h3>How is the Wi-Fi here?</h3><button class="good" data-q="good">Works well</button><button class="fair" data-q="fair">Slow or drops</button><button class="poor" data-q="poor">No connection</button><small>One tap saves it.</small></div>`}<details id="more" ${edit||Object.keys(dr).some(k=>k!=='net'&&dr[k])?'open':''}><summary>${edit?'Edit reading':'Add speed and details instead'}</summary><form id="rf1">${fs('Did it connect?',chips('conn',YN,dr.conn))}${fs('Signal',chips('sig',[['none','None'],['weak','Weak'],['ok','OK'],['strong','Strong']],dr.sig))}
  <div class="g2"><label>Download, Mbps<input name="down" inputmode="decimal" autocomplete="off" value="${v('down')}"></label><label>Upload, Mbps<input name="up" inputmode="decimal" autocomplete="off" value="${v('up')}"></label></div>
  ${fs('Sent a message?',chips('text',YN,dr.text))}${fs('Video call worked?',chips('video',YN,dr.video))}${fs('How crowded?',chips('crowd',[['empty','Empty'],['some','Some people'],['busy','Crowded']],dr.crowd))}
  <div class="g2"><label>Network name<input name="net" maxlength="60" value="${esc(dr.net??LS.get('net','Complimentary Internet'))}"></label><label>dBm, if you have it<input name="dbm" autocomplete="off" placeholder="-65" value="${v('dbm')}"></label></div>
- <label>Notes<textarea name="note" maxlength="1500">${v('note')}</textarea></label><p class="err" id="e1" role="alert"></p><div class="row"><button class="go gr">${edit?'Save changes':'Save reading'}</button>${edit?'<button type="button" data-a="unedit">Cancel</button>':''}</div></form><div id="hist"></div>`
+ <label>Notes<textarea name="note" maxlength="1500">${v('note')}</textarea></label><p class="err" id="e1" role="alert"></p><div class="row"><button class="go gr">${edit?'Save changes':'Save reading'}</button>${edit?'<button type="button" data-a="unedit">Cancel</button>':''}</div></form></details><div id="hist"></div>`
  :`<form id="pf"><label>Department or use<input name="label" maxlength="60" placeholder="First Aid, Lost and Found" value="${esc(p.label)}"></label><label>Contact<input name="who" maxlength="60" value="${esc(p.who)}"></label><div class="g2">${NEEDS.map(([k,t])=>`<label>${t}<select name="n_${k}">${Object.entries(NS).map(([a,b])=>`<option value="${a}" ${(p.needs[k]||'')===a?'selected':''}>${b}</option>`).join('')}</select></label>`).join('')}</div><label>Notes<textarea name="note" maxlength="1500">${esc(p.note)}</textarea></label><button class="go">Save details</button></form>${p.custom?'<button data-a="delspot">Delete this spot</button>':''}`)+
  `<div id="pis"></div><button data-a="issue">Report a problem here</button><div><h3>Photos</h3><div class="ph" id="ph"></div><p class="mut" id="pm" role="status"></p><label id="pl" hidden style="margin-top:8px">Add a photo<input type="file" id="pfile" accept="image/*"></label></div>`);
  const f=$('rf1');if(f){mark(f);if(!edit)f.addEventListener('input',()=>LS.set('dr.'+id,val(f)));if(!edit)f.addEventListener('change',()=>LS.set('dr.'+id,val(f)));f.onsubmit=e=>{e.preventDefault();saveR(f,id,edit)}}
@@ -149,13 +154,15 @@ function saveR(f,id,edit){const v=val(f),E=$('e1');const o={place:id};for(const 
  if(!o.conn&&!o.sig&&o.down==null&&o.up==null&&o.dbm==null&&!o.text&&!o.video)return E.textContent='Record at least one result, such as whether it connected.';
  const me=LS.get('me',{}),old=edit&&S.readings[edit];Object.assign(o,old?{at:old.at,by:old.by||'',ev:old.ev||'',phone:old.phone||''}:{at:Date.now(),by:me.by||'',ev:me.ev||'',phone:me.ph||''});
  if(o.net)LS.set('net',o.net);put('readings/'+(edit||uid()),o);
- if(edit)return open(id);LS.del('dr.'+id);const nx=P.find(p=>p.n&&p.first&&!rd[p.id])||P.find(p=>p.n&&!rd[p.id]);cur={id,kind:'done'};
+ if(edit)return open(id);LS.del('dr.'+id);saved(o,id)}
+function quick(id,q){const me=LS.get('me',{}),o={place:id,...{good:{conn:'yes',sig:'strong'},fair:{conn:'yes',sig:'weak'},poor:{conn:'no'}}[q],at:Date.now(),by:me.by||'',ev:me.ev||'',phone:me.ph||''};put('readings/'+uid(),o);saved(o,id)}
+function saved(o,id){const me=LS.get('me',{}),nx=P.find(p=>p.n&&p.first&&!rd[p.id])||P.find(p=>p.n&&!rd[p.id]);cur={id,kind:'done'};
  const c=rate(o);sheet('Reading saved',title(byId[id]),`<p>${tag(c)} ${esc(say(o))}</p>${me.ev?'':'<p class="mut">Add the event under Report so it goes on each reading.</p>'}<div class="row">${nx?`<button class="go gr" data-a="next" data-id="${nx.id}">Next: ${esc(title(nx))}</button>`:'<b>Every numbered point is tested.</b>'}</div><div class="row">${c==='poor'||c==='fair'?'<button data-a="issue">Report a problem here</button>':''}<button data-a="back">Back to this place</button></div>`)}
 async function photo(inp,id){const f=inp.files[0];if(!f||!assets)return;const m=$('pm');m.dataset.b=1;m.textContent='Uploading photo';inp.disabled=true;
  try{const u=URL.createObjectURL(f),im=new Image();await new Promise((r,j)=>{im.onload=r;im.onerror=()=>j({message:'This file is not a photo the browser can open.'});im.src=u});const k=Math.min(1,1280/Math.max(im.naturalWidth,im.naturalHeight)),c=document.createElement('canvas');c.width=im.naturalWidth*k;c.height=im.naturalHeight*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);let b,q=.78;do{b=await new Promise(r=>c.toBlob(r,'image/jpeg',q));q-=.15}while(b.size>600000&&q>.2);const a=await assets.upload(b);put('photos/'+a.id,{place:id,asset:a.id,at:Date.now()});m.textContent=''}
  catch(e){m.textContent='The photo did not upload. '+(e?.message||'Try again when the connection is better.')}
  delete m.dataset.b;inp.disabled=false;inp.value=''}
-$('body').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.part)return open(cur.id,t.dataset.part);if(t.dataset.i)return issue(t.dataset.i);const id=cur?.id,k=t.dataset.id;
+$('body').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.q)return quick(cur.id,t.dataset.q);if(t.dataset.spot)return open(t.dataset.spot);if(t.dataset.a==='onmap'){D.close();return go('map')}if(t.dataset.part)return open(cur.id,t.dataset.part);if(t.dataset.i)return issue(t.dataset.i);const id=cur?.id,k=t.dataset.id;
  switch(t.dataset.a){case'edit':return open(id,'wifi',k);case'unedit':case'back':return open(id);case'next':return open(k);case'issue':return issue(null,id);
  case'delr':return sure(t,()=>{put('readings/'+k,null,'del');if(cur.edit===k)open(id)});case'delspot':return sure(t,()=>{put('places/'+id,{gone:true},'merge');D.close()});
  case'delp':return sure(t,()=>{const a=S.photos[k]?.asset;put('photos/'+k,null,'del');assets?.delete(a).catch(()=>{})});case'deli':return sure(t,()=>{put('issues/'+k,null,'del');D.close()})}});
@@ -223,6 +230,6 @@ async function boot(){const C=claude;if(!C?.use){booted=true;return draw()}
  draw();flush()}
 addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(!document.hidden)flush()});
 new ResizeObserver(()=>{if(tab==='map')w?lay():home()}).observe(V);
-const start=d=>{if(d?.box&&!box().length)LS.set('box',d.box);rebuild();go(d?.tab||tab);if(d?.open&&byId[d.open])open(d.open,d.part);boot()};
+const start=d=>{if(d?.box&&!box().length)LS.set('box',d.box);rebuild();go('home');if(d?.open&&byId[d.open])open(d.open,d.part);boot()};
 start();
 };

@@ -74,4 +74,13 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 #gate{min-height:100%;display:grid;place-items:center;padding:24px 16px}#gate form{width:min(360px,100%)}#g_code{letter-spacing:.3em}
 .pin1{font-size:34px;font-weight:700;letter-spacing:.12em;font-variant-numeric:tabular-nums}
 .ph img:not([src]){background:var(--soft)}
-[data-role=helper] nav,[data-role=helper] #spd form{display:none}
+[data-role=helper] #back,[data-role=helper] #spd form{display:none}
+
+#back{min-height:40px;padding:4px 14px;font-weight:700}
+.tile{display:flex;gap:14px;align-items:center;text-align:left;width:100%;min-height:104px;padding:16px;border-radius:14px;background:var(--soft);border-color:transparent}
+.tile svg{flex:none;width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.tile b{display:block;font-size:19px;line-height:1.2}.tile small{display:block;margin-top:3px}
+.tile.main{background:var(--ink);color:var(--bg);min-height:124px}.tile.main b{font-size:25px}.tile.main svg{width:46px;height:46px}.tile.main small{color:inherit;opacity:.8}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.tiles .tile{flex-direction:column;align-items:flex-start;gap:10px;min-height:128px}
+.tile.wide{min-height:84px}.inst{min-height:52px;width:100%;font-weight:700}#home .pad{gap:12px}
+.quick{display:grid;gap:10px}.quick button{min-height:72px;font-size:20px;font-weight:700;color:#fff;border:0;border-radius:12px}.quick .good{background:#19734a}.quick .fair{background:#985700}.quick .poor{background:#b3261e}
+.tile:active,.quick button:active{transform:scale(.98)}

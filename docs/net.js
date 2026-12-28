@@ -110,6 +110,19 @@ $('gf').onsubmit = async e => { e.preventDefault(); const n = $('g_name').value.
     ls.set('token', r.token); ls.set('user', { id: r.id, name: r.name, role: r.role }); location.reload();
   } catch (x) { E.textContent = x.status ? 'The database did not accept the request. Check the setup.' : 'No connection. You need to be online to sign in.'; $('gb').disabled = false; } };
 
+/* installing: Android can ask directly, iPhones need the Share menu */
+let ask = null;
+const installed = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const showInstall = () => document.querySelectorAll('[data-install]').forEach(b => b.hidden = installed());
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
+addEventListener('appinstalled', () => document.querySelectorAll('[data-install]').forEach(b => b.hidden = true));
+NET.howTo = () => { const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  return ios ? '<ol><li>Open this page in <b>Safari</b>.</li><li>Tap <b>Share</b>, the square with an arrow. It may be inside the <b>...</b> menu.</li><li>Scroll down and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>, then open the new icon and sign in there.</li></ol>'
+    : '<ol><li>Open this page in <b>Chrome</b>.</li><li>Tap the menu, the three dots.</li><li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li><li>Open the new icon.</li></ol>'; };
+NET.install = async show => { if (ask) { const a = ask; ask = null; a.prompt(); await a.userChoice.catch(() => {}); return; } show(NET.howTo()); };
+$('gf').querySelector('[data-install]').onclick = () => NET.install(h => { $('how').hidden = false; $('how').innerHTML = h; });
+showInstall();
+
 async function begin() {
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
   if (!cfg.url || !cfg.key) { gate('This app is not connected to its database yet. Follow the setup steps in the README.'); $('gf').querySelectorAll('label,button').forEach(x => x.hidden = true); return; }
