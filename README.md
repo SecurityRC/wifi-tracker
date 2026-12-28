@@ -10,7 +10,7 @@ A phone app for testing Wi-Fi around a large venue, labeling rooms, tracking pro
 2. **Practice people.** In a new query, paste `db/sample-data.sql` and run it. It shows five made-up names with their PINs. Copy them now, because they are shown only once.
 3. **Connect.** In the project's API settings, copy the project URL and the **publishable** key into `docs/config.js`. Never use a secret or service_role key.
 4. **Page.** In this repository's **Settings > Pages**, choose **Deploy from a branch**, then `main` and `/docs`. GitHub shows the address in a minute or two.
-5. **Floor plan.** Open the address, sign in as Admin One, tap the name at the top right and add the floor plan file. It goes to the database, not to GitHub.
+5. **Floor plan.** Open the address, sign in as Admin One, tap the name at the top right and add the floor plan file. For practice use `db/practice-floor-plan.json`, a made-up building. A real plan goes to the database, never to GitHub.
 6. **Phones.** Open the address and choose **Add to Home Screen**. Sign in while online. After that it opens with no connection.
 
 ## Access
