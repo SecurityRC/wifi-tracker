@@ -40,7 +40,7 @@ main{flex:1;overflow:hidden;position:relative}main>section{height:100%;overflow-
 .pin.rm.good{background:#19734a}.pin.rm.fair{background:#985700}.pin.rm.poor{background:#b3261e;transform:translate(-50%,-50%)}
 .far .pin.rm{min-width:0;width:11px;height:11px;font-size:0;padding:0;border-radius:3px}
 .pin.warn::after{content:"!";position:absolute;right:-9px;top:-9px;width:18px;height:18px;border-radius:50%;background:#17181a;color:#fff;font-size:13px;line-height:18px;box-shadow:0 0 0 2px #fff}
-.zoom{position:absolute;right:12px;bottom:12px;display:grid;gap:6px}.zoom button{width:46px;height:46px;padding:0;font-size:22px;background:#fff;color:#17181a;border-color:#8b8b88}
+.zoom{position:absolute;right:10px;bottom:8px;display:flex;gap:6px}.zoom button{width:46px;height:46px;padding:0;font-size:22px;background:#fff;color:#17181a;border-color:#8b8b88}
 #tip{position:absolute;left:12px;right:70px;bottom:12px;background:#17181a;color:#fff;padding:9px 12px;border-radius:8px;font-size:14px;width:max-content;max-width:calc(100% - 82px)}
 #halls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);flex:none}#halls button{padding:6px 4px;font-size:14px}.key span{flex:none}
 .bar>button{white-space:nowrap;flex:none}
@@ -89,3 +89,4 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .tile:active,.quick button:active{transform:scale(.98)}
 .seg.lv{margin:8px 12px;align-self:stretch}.seg.lv button{flex:1}.hint{background:var(--soft);padding:10px 12px;border-radius:8px;font-size:15px}
 a.go{display:block;text-align:center;text-decoration:none;background:var(--ink);color:var(--bg);font-weight:700;padding:14px 16px;border-radius:10px}
+.tiny .pin:not(.rm){width:29px;height:29px;font-size:13px;border-width:2px;box-shadow:0 0 0 1px #fff}.maphint{margin:0;padding:6px 14px;color:var(--mut);font-size:15px}

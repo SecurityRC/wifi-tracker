@@ -45,7 +45,7 @@ function rate(r){if(!r)return'';if(r.conn==='no')return'poor';const L=[];
  if(r.dbm!=null)L.push(r.dbm<-75?2:r.dbm<-65?1:0);if(r.down!=null)L.push(r.down<1?2:r.down<5?1:0);if(r.up!=null)L.push(r.up<.5?2:r.up<2?1:0);
  if(r.text==='no'||r.video==='no')L.push(1);if(r.stab)L.push({ok:0,some:1,bad:1}[r.stab]??0);if(r.lost>=30)L.push(2);if(r.air==='bad')L.push(1);if(r.ping!=null)L.push(r.ping>500?2:r.ping>200?1:0);if(!L.length)return r.conn==='yes'?'good':'';return['good','fair','poor'][Math.max(...L)]}
 let P=[],byId={},rd={},iss={};
-function index(){P=[...base,...Object.entries(S.places).filter(([,d])=>d.custom&&!d.gone).map(([id,d])=>({id,custom:1,room:1,x:d.x,y:d.y,name:d.name,s:'+'}))].map(p=>({...p,...pick(S.places[p.id])}));
+function index(){P=[...[...base].sort((a,b)=>(a.n||999)-(b.n||999)),...Object.entries(S.places).filter(([,d])=>d.custom&&!d.gone).map(([id,d])=>({id,custom:1,room:1,x:d.x,y:d.y,name:d.name,s:'+'}))].map(p=>({...p,...pick(S.places[p.id])}));
  byId={};P.forEach(p=>byId[p.id]=p);rd={};for(const [id,r] of Object.entries(S.readings))(rd[r.place]=rd[r.place]||[]).push({id,...r});for(const k in rd)rd[k].sort((a,b)=>b.at-a.at);
  iss={};for(const [id,r] of Object.entries(S.issues))if(r.st!=='fixed')(iss[r.place]=iss[r.place]||[]).push({id,...r})}
 const pick=d=>d?{label:d.label||'',who:d.who||'',note:d.note||'',needs:d.needs||{}}:{label:'',who:'',note:'',needs:{}};
@@ -66,10 +66,10 @@ const title=p=>(p.n?p.n+'. ':'')+p.name;
 
 /* map */
 let mode=LS.get('mode','wifi'),w=0,tx=0,ty=0,adding=false;const V=$('view'),AR=DATA.AR;
-function lay(){const W=V.clientWidth,H=V.clientHeight;if(!W||!H)return;const mn=Math.min(W,H/AR);w=Math.max(mn,Math.min(w,5200));const h=w*AR;tx=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,tx));ty=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,ty));$('layer').style.width=w+'px';$('layer').style.transform=`translate(${tx}px,${ty}px)`;$('layer').classList.toggle('far',w<1500)}
+function lay(){const W=V.clientWidth,H=V.clientHeight;if(!W||!H)return;const mn=Math.min(W,H/AR);w=Math.max(mn,Math.min(w,5200));const h=w*AR;tx=w<=W?(W-w)/2:Math.min(0,Math.max(W-w,tx));ty=h<=H?(H-h)/2:Math.min(0,Math.max(H-h,ty));$('layer').style.width=w+'px';$('layer').style.transform=`translate(${tx}px,${ty}px)`;$('layer').classList.toggle('far',w<1500);$('layer').classList.toggle('tiny',w<760)}
 function zoom(f,cx=V.clientWidth/2,cy=V.clientHeight/2){const o=w;w=Math.max(Math.min(V.clientWidth,V.clientHeight/AR),Math.min(5200,w*f));const k=w/o;tx=cx-(cx-tx)*k;ty=cy-(cy-ty)*k;lay()}
 let lvl=LV.length?Math.max(0,LV.findIndex(l=>l.name==='Street')):-1;
-function level(i){const W=V.clientWidth,H=V.clientHeight,l=LV[i];if(!l||!W)return;lvl=i;w=Math.min(5200,Math.max(W/(l.w/100),H/(AR*l.h/100))*1.02);if(mode==='rooms')w=Math.max(w,1900);tx=W/2-w*(l.x+l.w/2)/100;ty=H/2-w*AR*(l.y+l.h/2)/100;lay();levels()}
+function level(i){if(LV[i])lvl=i;levels();const W=V.clientWidth,H=V.clientHeight,l=LV[i];if(!l||!W)return;lvl=i;const Q=P.filter(p=>p.n&&p.l===i&&p.x!=null),X=Q.map(p=>+p.x),Y=Q.map(p=>+p.y),b=Q.length>1?[Math.min(...X),Math.max(...X),Math.min(...Y),Math.max(...Y)]:[l.x,l.x+l.w,l.y,l.y+l.h];/* show every spot on this floor */w=Math.min(5200,(W-56)/Math.max(.05,(b[1]-b[0])/100),(H-64)/(AR*Math.max(.05,(b[3]-b[2])/100)));if(mode==='rooms')w=Math.max(w,1900);tx=W/2-w*(b[0]+b[1])/200;ty=H/2-w*AR*(b[2]+b[3])/200;lay();levels()}
 function levels(){$('levels').hidden=!LV.length;$('levels').innerHTML=LV.map((l,i)=>`<button data-l="${i}" aria-pressed="${i===lvl}">${esc(l.name)}</button>`).join('')}
 $('levels').onclick=e=>{const b=e.target.closest('[data-l]');if(b)level(+b.dataset.l)};
 function home(){const W=V.clientWidth,H=V.clientHeight;if(!W)return;if(LV.length)return level(lvl);w=Math.max(W,H/AR)*1.02;if(mode==='rooms')w=Math.max(w,1900);tx=W/2-w*.6;ty=H/2-w*AR*.55;lay()}

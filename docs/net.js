@@ -127,7 +127,12 @@ $('gf').querySelector('[data-install]').onclick = () => NET.install(h => { $('ho
 showInstall();
 
 async function begin() {
-  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    // pick up a new version by itself, but never in the middle of a test or a form
+    const old = !!navigator.serviceWorker.controller; let due = false; const swap = () => { if (due && !document.querySelector('dialog[open]') && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName)) { due = false; location.reload(); } };
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (old) { due = true; swap(); } }); setInterval(swap, 3000);
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { const u = () => { if (!document.hidden) r.update().catch(() => {}); }; document.addEventListener('visibilitychange', u); setInterval(u, 600000); }).catch(() => {});
+  }
   if (!cfg.url || !cfg.key) { gate('This app is not connected to its database yet. Follow the setup steps in the README.'); $('gf').querySelectorAll('label,button').forEach(x => x.hidden = true); return; }
   if (/^sb_secret_/.test(cfg.key)) { gate('Setup problem: config.js holds a secret key. Remove it and use the publishable key.'); return; }
   if (!token || !NET.user) return gate();
