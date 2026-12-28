@@ -134,3 +134,9 @@ dialog{border-radius:24px 24px 0 0}@media(min-width:900px){dialog{border-radius:
 .pickf{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:12px;background:var(--act);color:var(--onact);font-weight:700;overflow:hidden;cursor:pointer}.pickf input{position:absolute;left:0;top:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.pickf:focus-within{outline:3px solid var(--focus);outline-offset:2px}.pickf.alt{background:none;color:var(--ink);border:2px dashed var(--act)}
 .shot{display:grid;gap:8px}.ph:empty{display:none}#sm:empty{display:none}.wide{width:100%}#shg img,#sg img{height:150px;object-position:top;border:1px solid var(--line)}
 #shg,#sg{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#shg figure,#sg figure{flex:none}
+.nextb{min-height:60px;font-size:20px;width:100%}#more{margin-top:0}.num{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--soft);font-style:normal;font-weight:800}.num.ok{background:var(--good);color:var(--on)}
+.ask{background:var(--soft);border-radius:18px;padding:14px 16px}.ask legend{float:left;width:100%;font-size:19px;font-weight:800;margin:0}.ask p{clear:both;margin-bottom:10px}.two{display:grid;grid-template-columns:1fr 1fr}.two span{justify-content:center;min-height:56px;font-size:19px;font-weight:700}
+#cv{max-width:100%;max-height:56vh;margin:auto;border-radius:12px;border:1px solid var(--line);touch-action:none;cursor:crosshair;display:block}.gimg{width:100%;border-radius:14px;border:1px solid var(--line);display:block;min-height:120px}.stickb{position:sticky;bottom:0;background:var(--bg);padding:10px 0;z-index:1}.stickb button{min-height:56px}
+div.item{cursor:default}
+.item>.num+span{flex:1}.db>.res{order:-2}.db>.ask{order:-1}
+#app:not([data-tab=home]):not([data-tab=map]) #msg{padding-top:22px}

@@ -21,15 +21,17 @@
 <button class="sun" id="test"><svg class="arc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle id="arc" cx="100" cy="100" r="96" pathLength="100"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 13a10 10 0 0 1 13 0M9 16.8a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r="1.3"/></svg><b>Test the Wi-Fi</b><small id="h_test"></small></button></div>
 <div class="pad"><button class="trip" data-tab="visit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5l1.5-2.5h6L16.5 7H20v12H4z"/><circle cx="12" cy="13" r="3.6"/></svg><span><b>Site visit</b><small id="h_visit"></small></span></button><div class="tiles">
 <button class="tile t-help" data-tab="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6z"/><path d="M19 7v6M16 10h6"/></svg><span><b>Help a delegate</b><small id="h_help"></small></span></button>
+<button class="tile t-map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span><b>Map</b><small>See every spot</small></span></button></div>
+<button id="moreb" class="inst" aria-expanded="false">More</button>
+<div class="tiles" id="hmore" hidden>
 <button class="tile t-langs" data-tab="langs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h11v9H8l-3.5 3v-3H3z"/><path d="M17 9h4v8h-1.5v3L16 17h-5v-1.5M6 7.3h5M8.5 6v1.3M10.3 7.3C9.8 9 8.3 10.2 6.5 10.7M7 8.3c.7 1.2 1.8 2 3.3 2.400"/></svg><span><b>Languages</b><small id="h_langs"></small></span></button>
-<button class="tile t-map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span><b>Map</b><small>See every spot</small></span></button>
-<button class="tile t-rooms" data-tab="rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11v17z"/><path d="M2.5 21h19M16 8h3v13"/><circle cx="13" cy="13" r=".8"/></svg><span><b>Rooms</b><small id="h_rooms"></small></span></button>
 <button class="tile t-issues" data-tab="issues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".7"/></svg><span><b>Problems</b><small id="h_issues"></small></span></button>
+<button class="tile t-rooms" data-tab="rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11v17z"/><path d="M2.5 21h19M16 8h3v13"/><circle cx="13" cy="13" r=".8"/></svg><span><b>Rooms</b><small id="h_rooms"></small></span></button>
 <button class="tile t-report" data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M8.5 8.5l1.2 1.2 2-2.2M8.5 14.5l1.2 1.2 2-2.2M14 9h2M14 15h2"/></svg><span><b>Report</b><small id="h_report"></small></span></button></div>
 <button class="inst" data-install hidden>Add this app to your Home Screen</button>
 </div></section>
 <section id="map" aria-label="Map">
-<div class="bar"><div class="seg" role="group" aria-label="Map shows"><button data-mode="wifi">Wi-Fi</button><button data-mode="rooms">Rooms</button></div><button id="add">Add spot</button></div><div id="levels" class="seg lv" role="group" aria-label="Floor" hidden></div><div id="halls"></div>
+<div class="bar"><div class="seg" role="group" aria-label="Map shows"><button data-mode="wifi">Wi-Fi</button><button data-mode="sign">Signing</button><button data-mode="rooms">Rooms</button></div><button id="add">Add spot</button></div><div id="levels" class="seg lv" role="group" aria-label="Floor" hidden></div><div id="halls"></div>
 <p class="maphint">Tap a number to test that spot.</p>
 <div id="view"><div id="layer"><img id="plan" alt="Floor plan"><div id="pins"></div></div><div id="tip" hidden></div><div class="zoom"><button data-z="1.5" aria-label="Zoom in">+</button><button data-z=".667" aria-label="Zoom out">−</button></div></div>
 <div class="key" id="key"></div>
@@ -41,18 +43,24 @@
 <div class="list" id="il"></div></div></section>
 <section id="help" hidden><div class="pad"><h2>Helping delegates connect</h2>
 <div class="big" id="hs"></div>
-<button type="button" id="hwho">Look up a country's languages</button>
+<button type="button" class="go nextb" id="gsteps">Show the sign-in steps</button>
+<div class="g2"><button type="button" id="gspots">Places to sign</button><button type="button" id="hwho">Country languages</button></div>
 <form id="hf"><fieldset><legend>Language</legend><div class="ch" id="hl"></div></fieldset><label id="holab" hidden>Which language?<input id="hother" maxlength="40" list="hol" autocomplete="off"><datalist id="hol"></datalist></label>
 <fieldset><legend>Where did they get stuck?</legend><div class="ch" id="hk"></div></fieldset>
 <fieldset><legend>Result</legend><div class="ch"><label><input type="radio" name="hr" value="1"><span>Connected</span></label><label><input type="radio" name="hr" value="0"><span>Not yet</span></label></div></fieldset>
 <p class="err" id="he" role="alert"></p><div class="row"><button class="go gr">Log this person</button><button type="button" id="hu" hidden>Undo last</button></div>
 <small>Don't record names, phone numbers or emails. This only counts languages and problems.</small></form>
 <div id="hb"></div>
-<details><summary>How to connect a phone</summary><ol><li>In Wi-Fi settings, choose <b>Complimentary Internet</b>.</li><li>Wait for the sign-in page. If it doesn't open, open the web browser and try any website.</li><li>First-time users create an account.</li><li>They must confirm their email address. If they can't open their email, they need mobile data or a helper's hotspot for this step.</li><li>Send a test message in the app they use to reach family.</li></ol><p class="mut">From the provider's published sheets, December 2026. Confirm these steps on site under Site visit. The free network is listed for street level public spaces and meeting rooms, not the halls.</p></details>
+<details><summary>How to connect a phone</summary><ol><li>In Wi-Fi settings, choose <b>Complimentary Internet</b>.</li><li>Wait for the sign-in page. If it doesn't open, open the web browser and try any website.</li><li>First-time users create an account.</li><li>They must confirm their email address. If they can't open their email, they need mobile data for this step. If they have none, ask your crew lead.</li><li>Send a test message in the app they use to reach family.</li></ol><p class="mut">From the provider's published sheets, December 2026. Confirm these steps on site under Site visit. The free network is listed for street level public spaces and meeting rooms, not the halls.</p></details>
 </div></section>
 <section id="visit" hidden><div class="pad"><h2>Site visit</h2>
-<div class="panel"><p class="lead">Take screenshots as you go. Add them all here, now or later.</p><label class="go pickf">Add screenshots<input type="file" id="shots" accept="image/*" multiple></label><p class="mut" id="shm" role="status"></p><div class="ph" id="shg"></div><small>Cover your email and password first. Edit the screenshot, then draw over them.</small></div>
-<div><h3>What we need to know</h3><p class="mut">Tap an answer and it saves by itself. Skip anything you can't check.</p></div><div class="list" id="vl"></div>
+<p class="lead">Five short steps. Do them in order, or tap any one.</p>
+<button class="go nextb" id="vgo">Start</button>
+<div class="list" id="vl"></div><p class="mut" id="shm" role="status"></p>
+<div class="panel" id="loose" hidden><p><b>Which step are these?</b> Tap each picture to choose, and to hide your email.</p><div class="ph" id="shg"></div></div>
+<label class="pickf alt">Add all my screenshots at once<input type="file" id="shots" accept="image/*" multiple></label>
+<button id="vmore">Extra questions, if you have time</button>
+<button id="vshare" hidden>Share the steps with helpers</button>
 <button id="vcopy">Copy what we have</button></div></section>
 <section id="langs" hidden><div class="pad"><h2>Languages</h2>
 <div class="panel"><div id="ls"></div><button class="go" id="lchk">Check the splash page</button></div>

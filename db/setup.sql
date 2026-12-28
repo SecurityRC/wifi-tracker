@@ -145,7 +145,9 @@ language plpgsql volatile security definer set search_path='' as $$
 declare u app.users := app.who(p_token);
 begin
   if u.id is null then return jsonb_build_object('err','signin'); end if;
-  if u.role = 'helper' then return jsonb_build_object('err','denied'); end if;
+  -- helpers only get the pictures an admin has shared in the guide
+  if u.role = 'helper' and not exists (select 1 from app.docs g join app.users o on o.id = g.owner and o.role = 'admin', jsonb_array_elements(case when jsonb_typeof(g.data->'pics')='array' then g.data->'pics' else '[]' end) x
+    where g.coll='splash' and g.id='guide' and 'photo-' || (x->>1) = p_id) then return jsonb_build_object('err','denied'); end if;
   return jsonb_build_object('data', (select data from app.files where id = p_id));
 end $$;
 
