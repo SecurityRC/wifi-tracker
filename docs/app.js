@@ -71,7 +71,7 @@ V.addEventListener('click',e=>{const z=e.target.closest('[data-z]');if(z)return 
  const b=e.target.closest('.pin');if(!b)return;if(b.classList.contains('rm')&&w<1500){const p=byId[b.dataset.p];w=1900;tx=V.clientWidth/2-w*p.x/100;ty=V.clientHeight/2-w*AR*p.y/100;return lay()}open(b.dataset.p)});
 function setAdd(v){adding=v;$('add').textContent=v?'Cancel':'Add spot';$('tip').hidden=!v;$('tip').textContent='Tap the map where the new spot goes'}
 $('add').onclick=()=>setAdd(!adding);
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;LS.set('mode',mode);drawMap();if(mode==='rooms'&&w<1500){const cx=V.clientWidth/2,f=1900/w;zoom(f,cx)}else if(mode==='wifi')home()});
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;LS.set('mode',mode);drawMap();if(mode==='rooms'&&w<1500){zoom(1900/w);const W=V.clientWidth,H=V.clientHeight,at=p=>[tx+w*p.x/100,ty+w*AR*p.y/100],L=P.filter(p=>p.room&&p.x!=null);if(L.length&&!L.some(p=>{const[x,y]=at(p);return x>30&&x<W-70&&y>30&&y<H-30})){const c=p=>{const[x,y]=at(p);return Math.hypot(x-W/2,y-H/2)},n=L.filter(p=>p.label)[0]||L.sort((a,b)=>c(a)-c(b))[0];const[x,y]=at(n);tx+=W/2-x;ty+=H/2-y;lay()}}else if(mode==='wifi')home()});
 let pinHTML='';
 function drawMap(){document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));const wf=mode==='wifi';
  const show=P.filter(p=>p.x!=null&&(wf?(p.n||p.custom||rd[p.id]):p.room));
