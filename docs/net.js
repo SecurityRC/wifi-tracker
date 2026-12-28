@@ -47,6 +47,8 @@ const NET = window.NET = {
     if (n === 'downloads') return { save };
     return null;
   } },
+  async sink(d, signal) { const h = { apikey: cfg.key, 'Content-Type': 'application/json' }; if (cfg.key.startsWith('eyJ')) h.Authorization = 'Bearer ' + cfg.key;
+    const r = await fetch(cfg.url.replace(/\/+$/, '') + '/rest/v1/rpc/wt_sink', { method: 'POST', headers: h, body: JSON.stringify({ p_token: token, p_data: d }), signal, cache: 'no-store' }); return r.ok && (await r.json()).ok === true; },
   pull, photo, sendPhotos, setVenue, signOut
 };
 

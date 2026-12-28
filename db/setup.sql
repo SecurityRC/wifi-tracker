@@ -168,6 +168,15 @@ begin
   return jsonb_build_object('ok', true);
 end $$;
 
+-- the upload half of the speed test: checks who it is, then throws the data away
+create or replace function public.wt_sink(p_token text, p_data text) returns jsonb
+language plpgsql volatile security definer set search_path='' as $$
+declare u app.users := app.who(p_token);
+begin
+  if u.id is null then return jsonb_build_object('err','signin'); end if;
+  return jsonb_build_object('ok', length(p_data) <= 1200000);
+end $$;
+
 -- p_do: list, add, role, pin, off, on
 create or replace function public.wt_people(p_token text, p_do text, p_id uuid default null, p_name text default null, p_role text default null) returns jsonb
 language plpgsql volatile security definer set search_path='' as $$

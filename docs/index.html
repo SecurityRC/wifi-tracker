@@ -55,12 +55,13 @@
 <section id="report" hidden><div class="pad"><h2>Report</h2><div class="big" id="rs"></div>
 <div class="row"><button class="go" id="copy">Copy report</button><button id="csv" hidden>Download readings (CSV)</button></div><textarea id="rt" readonly hidden rows="10" aria-label="Report text"></textarea>
 <h3>Needs attention</h3><div class="list" id="ra"></div>
-<details><summary>How the colors work</summary><p><b>Good:</b> strong or OK signal, at least 5 Mbps down and 2 up.</p><p><b>Weak:</b> 1–5 down, 0.5–2 up, −66 to −75 dBm, a weak signal, or a message or video call that failed.</p><p><b>Poor:</b> no connection, under 1 down or 0.5 up, below −75 dBm, or no signal.</p><p class="mut">The lowest result decides the color, using the newest reading at each point. These are working limits, not the provider's.</p></details>
+<details><summary>How the colors work</summary><p><b>Good:</b> strong or OK signal, at least 5 Mbps down and 2 up.</p><p><b>Stability:</b> the test watches for stalled replies and jumpy delay or speed. Those can come from interference, crowding or a weak signal. Phones do not let a web app tell which.</p><p><b>Weak:</b> 1–5 down, 0.5–2 up, −66 to −75 dBm, a weak signal, or a message or video call that failed.</p><p><b>Poor:</b> no connection, under 1 down or 0.5 up, below −75 dBm, or no signal.</p><p class="mut">The lowest result decides the color, using the newest reading at each point. These are working limits, not the provider's.</p></details>
 <form id="mf"><h3>Your visit</h3><div class="g2"><label>Event<input id="m_ev" maxlength="80" placeholder="Trade show name"></label></div><label>Phone used<input id="m_ph" maxlength="60" placeholder="iPhone 16"></label><small>Kept on this phone and added to each reading with your name.</small></form>
 </div></section>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><h2 id="dt"></h2><small id="ds"></small></div><button id="dx">Close</button></div><div class="db" id="body"></div></dialog></div>
 <script src="config.js"></script>
+<script src="speed.js"></script>
 <script src="app.js"></script>
 <script src="net.js"></script>
 </body></html>
