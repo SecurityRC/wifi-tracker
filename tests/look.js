@@ -14,5 +14,5 @@ for(const [t,w,h,dark] of[['a',390,780],['d',390,780,1],['s',320,568]]){const c=
  await g.click('#home [data-tab=map]');await s('map');await g.click('#back');await g.click('#home [data-tab=langs]');await s('langs');
  if(first){await g.click('#lchk');await s('check');await g.click('#lf [name=pick][value=menu]',{force:true});for(const l of['Spanish','English','French','German'])await g.locator('#lf label',{has:g.locator(`b:text-is("${l}")`)}).click();await s('check2');await g.click('.stick');await s('checked');await g.click('#dx')}
  await s('langs2');await g.locator('#lb .item').nth(10).click();await s('branch');await g.click('#dx');await g.click('#back');
- for(const k of['help','rooms','issues','report']){await g.click(`#home [data-tab=${k}]`);await s(k);await g.click('#back')}first=false;await c.close()}
+ for(const k of['visit','help','rooms','issues','report']){await g.click(`#home [data-tab=${k}]`);await s(k);if(k==='visit'){await g.setInputFiles('#shots',[R+'/docs/icon-512.png',O+'/a-home.png',O+'/a-map.png']);await g.waitForTimeout(1500);await s('shots');await g.click('#vl [data-st="2"]');await s('step');await g.click('#dx')}await g.click('#back')}first=false;await c.close()}
 console.log('done');process.exit(0)})().catch(e=>{console.log('CRASH',e.message.slice(0,500));process.exit(1)});

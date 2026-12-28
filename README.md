@@ -46,4 +46,6 @@ Run `python3 build.py` after editing `docs/`, so phones pick up the new version.
 
 Tests: `./tests/start.sh; node tests/radio.test.js`
 
+Site visit: questions are in `STEPS` in `docs/app.js`. Test with `node tests/visit.test.js` after `./tests/start.sh`.
+
 Languages: `docs/lang.js` holds the 14 invited branches and their languages. Test with `./tests/start.sh; node tests/lang.test.js`. `node tests/look.js` takes a picture of every screen. `art/make.py` draws the skyline and background.

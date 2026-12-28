@@ -46,13 +46,16 @@ public class Main extends Activity {
     web.setWebChromeClient(new WebChromeClient() {
       @Override public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
         if (picking != null) picking.onReceiveValue(null); picking = cb;
-        try { startActivityForResult(p.createIntent(), 2); } catch (ActivityNotFoundException e) { picking = null; return false; } return true; }
+        try { Intent i = p.createIntent(); i.putExtra(Intent.EXTRA_ALLOW_MULTIPLE, p.getMode() == FileChooserParams.MODE_OPEN_MULTIPLE); startActivityForResult(i, 2); } catch (ActivityNotFoundException e) { picking = null; return false; } return true; }
       @Override public boolean onConsoleMessage(ConsoleMessage m) { Log.i("WT", m.message()); return true; }
     });
     if (b == null || web.restoreState(b) == null) web.loadUrl(HOME);
   }
   @Override protected void onSaveInstanceState(Bundle b) { super.onSaveInstanceState(b); web.saveState(b); }
-  @Override protected void onActivityResult(int q, int r, Intent d) { if (q == 2 && picking != null) { picking.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(r, d)); picking = null; } }
+  @Override protected void onActivityResult(int q, int r, Intent d) { if (q == 2 && picking != null) {
+    Uri[] u = WebChromeClient.FileChooserParams.parseResult(r, d); ClipData c = r == RESULT_OK && d != null ? d.getClipData() : null;
+    if (c != null && c.getItemCount() > 0) { u = new Uri[c.getItemCount()]; for (int i = 0; i < u.length; i++) u[i] = c.getItemAt(i).getUri(); }
+    picking.onReceiveValue(u); picking = null; } }
   @Override protected void onDestroy() { web.destroy(); super.onDestroy(); }
   @Override public void onBackPressed() {
     web.evaluateJavascript("(()=>{const d=document.querySelector('dialog[open]');if(d){d.close();return 1}const b=document.getElementById('back');if(b&&!b.hidden&&b.offsetParent){b.click();return 1}return 0})()", v -> { if (!"1".equals(v)) moveTaskToBack(true); }); }
@@ -77,7 +80,7 @@ public class Main extends Activity {
       } catch (Exception e) { return false; } }
 
     @JavascriptInterface public String state() { JSONObject o = new JSONObject(); try {
-      o.put("v", 1); o.put("perm", allowed()); o.put("ask", shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION));
+      o.put("v", 2); o.put("perm", allowed()); o.put("ask", shouldShowRequestPermissionRationale(Manifest.permission.ACCESS_FINE_LOCATION));
       o.put("loc", ((LocationManager) getSystemService(LOCATION_SERVICE)).isLocationEnabled()); o.put("on", wm.isWifiEnabled());
       Network n = cm.getActiveNetwork(); NetworkCapabilities c = n == null ? null : cm.getNetworkCapabilities(n);
       o.put("net", c == null ? "none" : c.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR) ? "cell" : c.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) ? "wifi" : "other");

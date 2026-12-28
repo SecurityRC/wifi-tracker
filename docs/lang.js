@@ -1,6 +1,6 @@
 'use strict';
 /* The 14 invited branches and the languages people there use. Countrywide figures from census and statistics offices, checked December 2026.
-   They are not a count of delegates. main = national or main language, with where. also = next most used. few = smaller groups. */
+   They are not a count of delegates. main = national or main language, with where. also = next most used. few = smaller groups. sign = sign languages, each named '... Sign Language'. */
 window.WTLANG = (() => {
   const own = { English: 'English', Spanish: 'Español', French: 'Français', German: 'Deutsch', Italian: 'Italiano', Polish: 'Polski', Finnish: 'Suomi', Swedish: 'Svenska', Danish: 'Dansk', Norwegian: 'Norsk', Slovenian: 'Slovenščina', Estonian: 'Eesti', Latvian: 'Latviešu', Lithuanian: 'Lietuvių', Icelandic: 'Íslenska', Greenlandic: 'Kalaallisut', Faroese: 'Føroyskt',
     Chinese: '中文', Punjabi: 'ਪੰਜਾਬੀ', Arabic: 'العربية', Tagalog: 'Tagalog', Hindi: 'हिन्दी', Portuguese: 'Português', Turkish: 'Türkçe', Russian: 'Русский', Ukrainian: 'Українська', Albanian: 'Shqip', Croatian: 'Hrvatski', Serbian: 'Српски', Bosnian: 'Bosanski', Catalan: 'Català', Galician: 'Galego', Basque: 'Euskara', 'Haitian Creole': 'Kreyòl ayisyen',
@@ -22,8 +22,10 @@ window.WTLANG = (() => {
     ['Spain', ['Spain'], [['Spanish', '']], ['Catalan', 'Galician', 'Basque', 'English'], ['Romanian', 'Arabic', 'Portuguese'], 'Catalan includes Valencian.'],
     ['Trinidad & Tobago', ['Trinidad and Tobago'], [['English', '']], ['Spanish'], ['Hindi', 'Trinidadian French Creole', 'Chinese'], 'Ask the branch whether delegates are also coming from nearby islands.'],
   ].map(([name, where, main, also, few, note]) => ({ name, where, main: main.map(([l, w]) => ({ l, w })), also, few, note }));
+  const sign = {'Canada': ['American', 'Quebec'], 'Central America': ['Mexican', 'Guatemalan', 'Honduran', 'Salvadoran', 'Nicaraguan', 'Costa Rican', 'Panamanian', 'American'], 'Central Europe': ['German', 'Austrian', 'Swiss German', 'French', 'Italian'], 'Chile': ['Chilean'], 'Cuba': ['Cuban'], 'Dominican Republic': ['Dominican'], 'Ecuador': ['Ecuadorian'], 'Finland': ['Finnish', 'Finland-Swedish', 'Estonian', 'Latvian', 'Lithuanian'], 'Peru': ['Peruvian'], 'Poland': ['Polish'], 'Scandinavia': ['Danish', 'Norwegian', 'Swedish', 'Icelandic'], 'Slovenia': ['Slovenian'], 'Spain': ['Spanish', 'Catalan'], 'Trinidad & Tobago': ['Trinidad and Tobago', 'American']};
+  B.forEach(b => b.sign = sign[b.name]);
   const uniq = a => [...new Set(a)], main = uniq(B.flatMap(b => b.main.map(m => m.l))), also = uniq(B.flatMap(b => b.also)).filter(l => !main.includes(l)), few = uniq(B.flatMap(b => b.few)).filter(l => !main.includes(l) && !also.includes(l));
   const n = l => B.filter(b => b.main.some(m => m.l === l)).length, m = l => B.filter(b => b.also.includes(l)).length, by = (x, y) => n(y) - n(x) || m(y) - m(x);
   const where = l => uniq(B.flatMap(b => b.main.filter(x => x.l === l).flatMap(x => { const w = x.w.split(', '); return x.w && w.length < 3 && b.where.length > 1 ? w : [b.name]; })));
-  return { B, own, where, main: main.sort(by), also: also.sort(by), few, uses: (l, k) => B.filter(b => k === 'main' ? b.main.some(m => m.l === l) : b[k].includes(l)).map(b => b.name) };
+  return { B, own, where, main: main.sort(by), also: also.sort(by), few, sign: uniq(B.flatMap(b => b.sign)), uses: (l, k) => B.filter(b => k === 'main' ? b.main.some(m => m.l === l) : b[k].includes(l)).map(b => b.name) };
 })();
