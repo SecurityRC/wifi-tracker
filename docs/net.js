@@ -93,7 +93,7 @@ async function upload(b) { const u = await new Promise((r, j) => { const f = new
 let sending = false;
 async function sendPhotos() { if (sending || !token) return; sending = true; try { for (const k of (await kv.keys()).filter(k => String(k).startsWith('send-'))) { const id = k.slice(5), u = await kv.get('photo-' + id); if (u) { const r = await rpc('wt_file_put', { p_id: 'photo-' + id, p_data: u }, 60000); if (r.err === 'signin') break; } await kv.del(k); } } catch {} finally { sending = false; count(); } }
 async function photo(id) { let u = await kv.get('photo-' + id); if (!u) { try { u = (await rpc('wt_file_get', { p_id: 'photo-' + id }, 60000)).data; if (u) await kv.set('photo-' + id, u); } catch {} } return /^data:image\/jpeg;base64,/.test(u || '') ? u : null; }
-async function save({ filename, data }) { const b = new Blob([data], { type: filename.endsWith('.csv') ? 'text/csv' : 'application/json' }), f = new File([b], filename, { type: b.type });
+async function save({ filename, data }) { if (window.WTRadio) { if (!WTRadio.save(filename, filename.endsWith('.csv') ? 'text/csv' : 'application/json', data)) throw 0; return; } const b = new Blob([data], { type: filename.endsWith('.csv') ? 'text/csv' : 'application/json' }), f = new File([b], filename, { type: b.type });
   if (navigator.standalone && navigator.canShare?.({ files: [f] })) { try { return await navigator.share({ files: [f] }); } catch (e) { if (e.name === 'AbortError') return; } }
   const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 60000); }
 
@@ -115,7 +115,7 @@ $('gf').onsubmit = async e => { e.preventDefault(); const n = $('g_name').value.
 
 /* installing: Android can ask directly, iPhones need the Share menu */
 let ask = null;
-const installed = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
+const installed = () => !!window.WTRadio || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches;
 const showInstall = () => document.querySelectorAll('[data-install]').forEach(b => b.hidden = installed());
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); ask = e; });
 addEventListener('appinstalled', () => document.querySelectorAll('[data-install]').forEach(b => b.hidden = true));

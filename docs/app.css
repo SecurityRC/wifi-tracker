@@ -88,3 +88,4 @@ dialog::backdrop{background:rgb(0 0 0/.45)}
 .dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0;font-size:17px}.dl dt{color:var(--mut)}.dl dd{margin:0;font-weight:700;text-align:right}
 .tile:active,.quick button:active{transform:scale(.98)}
 .seg.lv{margin:8px 12px;align-self:stretch}.seg.lv button{flex:1}.hint{background:var(--soft);padding:10px 12px;border-radius:8px;font-size:15px}
+a.go{display:block;text-align:center;text-decoration:none;background:var(--ink);color:var(--bg);font-weight:700;padding:14px 16px;border-radius:10px}

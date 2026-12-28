@@ -39,3 +39,9 @@ Locked out completely? Run `select app.make_admin('Your Name');` again.
 ## Changing the code
 
 Run `python3 build.py` after editing `docs/`, so phones pick up the new version. Tests: `tests/start.sh`, then `node tests/db.test.js` and `node tests/app.test.js` (Postgres 16, PostgREST and Playwright required).
+
+## Android app
+
+`android/` holds a small app that shows the same website and adds signal strength, channel and nearby Wi-Fi to each test, which a web page and an iPhone cannot read. Changes to `docs/` reach it without a new install. `android/build.sh` builds `docs/android/wifi-tracker.apk`. The signing key is kept outside this repository; without it, a changed app can only be installed after removing the old one.
+
+Tests: `./tests/start.sh; node tests/radio.test.js`
