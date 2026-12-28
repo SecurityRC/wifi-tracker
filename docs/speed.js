@@ -21,8 +21,9 @@ window.speedTest = (NET, { show, signal }) => (async () => {
   // speed over a few seconds, skipping the slow start. Returns Mbps and how uneven it was
   const run = async (label, from, secs, cap, lanes, lane) => {
     const t0 = now(), S = []; let bytes = 0, over = false, fails = 0; const add = n => { bytes += n; S.push([now() - t0, n]); };
-    const done = () => over || signal.aborted || now() - t0 > secs * 1000 || bytes >= cap, c = new AbortController(), end = () => { over = true; c.abort(); };
-    signal.addEventListener('abort', end); const clock = setTimeout(end, secs * 1000);
+    const done = () => over || signal.aborted || (bytes && now() - t0 > secs * 1000) || bytes >= cap, c = new AbortController(), end = () => { over = true; c.abort(); };
+    signal.addEventListener('abort', end); // on a very slow link, wait for the first piece instead of reporting zero
+    let clock = setTimeout(() => { if (bytes) return end(); const t = setInterval(() => { if (bytes || over || now() - t0 > 15000) { clearInterval(t); end(); } }, 100); }, secs * 1000);
     const tick = setInterval(() => { const s = (now() - t0) / 1000; show(label, from + .35 * Math.min(1, s / secs), bytes * 8 / 1e6 / Math.max(.3, s)); }, 200);
     await Promise.all(Array.from({ length: lanes }, async () => { while (!done() && fails < 4) try { await lane(add, c.signal, done); } catch { if (!done()) fails++; } }));
     clearTimeout(clock); clearInterval(tick); signal.removeEventListener('abort', end); stop();
