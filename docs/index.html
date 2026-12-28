@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Wi-Fi tracker</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#17181a"><meta name="apple-mobile-web-app-title" content="Wi-Fi tracker">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="app.css">
+</head><body>
+<section id="gate" hidden><form id="gf"><h2>Wi-Fi tracker</h2><p class="mut" id="gt">Sign in with the name and PIN you were given.</p>
+<label>Name<input id="g_name" maxlength="40" autocomplete="username" autocapitalize="words" required></label>
+<label>PIN<input id="g_code" type="password" inputmode="numeric" maxlength="6" autocomplete="current-password" required></label>
+<p class="err" id="ge" role="alert"></p><button class="go" id="gb">Sign in</button></form></section>
+<div id="app" hidden><header class="top"><h1>Wi-Fi tracker</h1><button id="sync" type="button">Connecting</button><button id="me" type="button" aria-label="Your account">Account</button></header>
+<div id="practice" hidden>Practice version. Use made-up names only.</div>
+<div id="msg" role="status" hidden></div>
+<main>
+<section id="map" aria-label="Map">
+<div class="bar"><div class="seg" role="group" aria-label="Map shows"><button data-mode="wifi">Wi-Fi</button><button data-mode="rooms">Rooms</button></div><button id="add">Add spot</button></div><div id="halls"></div>
+<div id="view"><div id="layer"><img id="plan" alt="Floor plan"><div id="pins"></div></div><div id="tip" hidden></div><div class="zoom"><button data-z="1.5" aria-label="Zoom in">+</button><button data-z=".667" aria-label="Zoom out">−</button></div></div>
+<div class="key" id="key"></div>
+</section>
+<section id="rooms" hidden><div class="pad"><h2>Rooms and areas</h2>
+<div class="g2"><label>Search<input id="rq" type="search" placeholder="Room or department"></label><label>Show<select id="rf"><option value="named">Labeled or tested</option><option value="need">Still needs something</option><option value="all">Everything</option></select></label></div>
+<div class="list" id="rl"></div></div></section>
+<section id="issues" hidden><div class="pad"><div class="row"><h2 class="gr">Problems</h2><button class="go" id="newis">Report a problem</button></div>
+<div class="list" id="il"></div></div></section>
+<section id="help" hidden><div class="pad"><h2>Helping delegates connect</h2>
+<div class="big" id="hs"></div>
+<form id="hf"><fieldset><legend>Language</legend><div class="ch" id="hl"></div></fieldset><label id="holab" hidden>Which language?<input id="hother" maxlength="40"></label>
+<fieldset><legend>Where did they get stuck?</legend><div class="ch" id="hk"></div></fieldset>
+<fieldset><legend>Result</legend><div class="ch"><label><input type="radio" name="hr" value="1"><span>Connected</span></label><label><input type="radio" name="hr" value="0"><span>Not yet</span></label></div></fieldset>
+<p class="err" id="he" role="alert"></p><div class="row"><button class="go gr">Log this person</button><button type="button" id="hu" hidden>Undo last</button></div>
+<small>Don't record names, phone numbers or emails. This only counts languages and problems.</small></form>
+<div id="hb"></div>
+<details><summary>How to connect a phone</summary><ol><li>In Wi-Fi settings, choose <b>Complimentary Internet</b>.</li><li>Wait for the sign-in page. If it doesn't open, open the web browser and try any website.</li><li>First-time users create an account.</li><li>They must confirm their email address. If they can't open their email, they need mobile data or a helper's hotspot for this step.</li><li>Send a test message in the app they use to reach family.</li></ol><p class="mut">From the provider's published sheets, December 2026. Confirm these steps on site with the check below. The free network is listed for street level public spaces and meeting rooms, not the halls.</p></details>
+<details id="spd"><summary>Sign-in page check</summary><p class="mut" id="spl"></p><form id="sf">
+<label>Network name<input id="s_net" maxlength="60" placeholder="Complimentary Internet"></label>
+<label>Languages offered<textarea id="s_langs" maxlength="600" placeholder="List every language you see"></textarea></label>
+<div class="g2" id="sq"></div>
+<label>How long before it asks to sign in again?<input id="s_again" maxlength="80"></label>
+<label>Notes<textarea id="s_note" maxlength="1500"></textarea></label><p class="err" id="se" role="alert"></p><button class="go">Save check</button></form></details>
+</div></section>
+<section id="report" hidden><div class="pad"><h2>Report</h2><div class="big" id="rs"></div>
+<div class="row"><button class="go" id="copy">Copy report</button><button id="csv" hidden>Download readings (CSV)</button></div><textarea id="rt" readonly hidden rows="10" aria-label="Report text"></textarea>
+<h3>Needs attention</h3><div class="list" id="ra"></div>
+<details><summary>How the colors work</summary><p><b>Good:</b> strong or OK signal, at least 5 Mbps down and 2 up.</p><p><b>Weak:</b> 1–5 down, 0.5–2 up, −66 to −75 dBm, a weak signal, or a message or video call that failed.</p><p><b>Poor:</b> no connection, under 1 down or 0.5 up, below −75 dBm, or no signal.</p><p class="mut">The lowest result decides the color, using the newest reading at each point. These are working limits, not the provider's.</p></details>
+<form id="mf"><h3>Your visit</h3><div class="g2"><label>Event<input id="m_ev" maxlength="80" placeholder="Trade show name"></label></div><label>Phone used<input id="m_ph" maxlength="60" placeholder="iPhone 16"></label><small>Kept on this phone and added to each reading with your name.</small></form>
+</div></section>
+</main>
+<nav aria-label="Sections"><button data-tab="map">Map</button><button data-tab="rooms">Rooms</button><button data-tab="issues">Problems</button><button data-tab="help">Delegates</button><button data-tab="report">Report</button></nav>
+<dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><h2 id="dt"></h2><small id="ds"></small></div><button id="dx">Close</button></div><div class="db" id="body"></div></dialog></div>
+<script src="config.js"></script>
+<script src="app.js"></script>
+<script src="net.js"></script>
+</body></html>
