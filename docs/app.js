@@ -46,8 +46,8 @@ function rate(r){if(!r)return'';if(r.conn==='no')return'poor';const L=[];
  if(r.text==='no'||r.video==='no')L.push(1);if(r.stab)L.push({ok:0,some:1,bad:1}[r.stab]??0);if(r.lost>=30)L.push(2);if(r.air==='bad')L.push(1);if(r.ping!=null)L.push(r.ping>500?2:r.ping>200?1:0);if(!L.length)return r.conn==='yes'?'good':'';return['good','fair','poor'][Math.max(...L)]}
 let P=[],byId={},rd={},iss={};
 function index(){P=[...base,...Object.entries(S.places).filter(([,d])=>d.custom&&!d.gone).map(([id,d])=>({id,custom:1,room:1,x:d.x,y:d.y,name:d.name,s:'+'}))].map(p=>({...p,...pick(S.places[p.id])}));
- byId={};P.forEach(p=>byId[p.id]=p);rd={};for(const [id,r] of Object.entries(S.readings))(rd[r.place]??=[]).push({id,...r});for(const k in rd)rd[k].sort((a,b)=>b.at-a.at);
- iss={};for(const [id,r] of Object.entries(S.issues))if(r.st!=='fixed')(iss[r.place]??=[]).push({id,...r})}
+ byId={};P.forEach(p=>byId[p.id]=p);rd={};for(const [id,r] of Object.entries(S.readings))(rd[r.place]=rd[r.place]||[]).push({id,...r});for(const k in rd)rd[k].sort((a,b)=>b.at-a.at);
+ iss={};for(const [id,r] of Object.entries(S.issues))if(r.st!=='fixed')(iss[r.place]=iss[r.place]||[]).push({id,...r})}
 const pick=d=>d?{label:d.label||'',who:d.who||'',note:d.note||'',needs:d.needs||{}}:{label:'',who:'',note:'',needs:{}};
 // an iPhone cannot measure signal, so a weak signal found by an Android within a day still counts
 const sigAt=p=>(rd[p.id]||[]).find(r=>r.dbm!=null);
@@ -154,7 +154,7 @@ function open(id,part='wifi',edit){const p=byId[id];if(!p)return;run?.abort();ru
  :`<form id="pf"><label>Department or use<input name="label" maxlength="60" placeholder="First Aid, Lost and Found" value="${esc(p.label)}"></label><label>Contact<input name="who" maxlength="60" value="${esc(p.who)}"></label><div class="g2">${NEEDS.map(([k,t])=>`<label>${t}<select name="n_${k}">${Object.entries(NS).map(([a,b])=>`<option value="${a}" ${(p.needs[k]||'')===a?'selected':''}>${b}</option>`).join('')}</select></label>`).join('')}</div><label>Notes<textarea name="note" maxlength="1500">${esc(p.note)}</textarea></label><button class="go">Save details</button></form>${p.custom?'<button data-a="delspot">Delete this spot</button>':''}`)+
  `<div id="pis"></div><button data-a="issue">Report a problem here</button><div><h3>Photos</h3><div class="ph" id="ph"></div><p class="mut" id="pm" role="status"></p><label id="pl" hidden style="margin-top:8px">Add a photo<input type="file" id="pfile" accept="image/*"></label></div>`);
  const f=$('rf1');if(f){mark(f);if(!edit)f.addEventListener('input',()=>LS.set('dr.'+id,val(f)));if(!edit)f.addEventListener('change',()=>LS.set('dr.'+id,val(f)));f.onsubmit=e=>{e.preventDefault();saveR(f,id,edit)}}
- const g=$('pf');if(g){const was=val(g);g.onsubmit=e=>{e.preventDefault();const n=val(g),d={};for(const k of['label','who','note'])if(n[k]!==was[k])d[k]=n[k];for(const [k] of NEEDS)if(n['n_'+k]!==was['n_'+k])(d.needs??={})[k]=n['n_'+k];if(Object.keys(d).length){put('places/'+id,{...d,at:Date.now(),by:LS.get('me',{}).by||''},'merge')}toast('Details saved');D.close()}}
+ const g=$('pf');if(g){const was=val(g);g.onsubmit=e=>{e.preventDefault();const n=val(g),d={};for(const k of['label','who','note'])if(n[k]!==was[k])d[k]=n[k];for(const [k] of NEEDS)if(n['n_'+k]!==was['n_'+k])(d.needs=d.needs||{})[k]=n['n_'+k];if(Object.keys(d).length){put('places/'+id,{...d,at:Date.now(),by:LS.get('me',{}).by||''},'merge')}toast('Details saved');D.close()}}
  $('pfile').onchange=e=>photo(e.target,id);live()}
 let histH='';
 function live(){if(!cur||cur.kind)return;const id=cur.id,h=$('hist');

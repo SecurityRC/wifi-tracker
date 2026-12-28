@@ -60,7 +60,7 @@ async function push(op, path, data) {
   emit([c]); next(400);
 }
 function next(ms) { clearTimeout(timer); timer = setTimeout(() => { if (document.hidden) return next(15000); pull(); }, ms); }
-function pull() { return pulling ??= (async () => {
+function pull() { return pulling || (pulling = (async () => {
   try {
     if (!token) return;
     for (;;) {
@@ -77,7 +77,7 @@ function pull() { return pulling ??= (async () => {
     if (venueV && v?.v !== venueV) { const f = await rpc('wt_file_get', { p_id: 'venue' }, 60000); const d = venue(f.data); if (d) { await kv.set('venue', { v: venueV, d }); if (started && !v) location.reload(); } }
     sendPhotos();
   } catch {} finally { pulling = null; next(NET.online ? 15000 : 8000); }
-})(); }
+})()); }
 
 /* the floor plan file holds the picture and where the rooms are */
 function venue(t) { try { const d = typeof t === 'string' ? JSON.parse(t) : t, n = v => v === undefined || Number.isFinite(v);
