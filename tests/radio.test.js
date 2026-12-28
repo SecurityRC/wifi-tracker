@@ -1,7 +1,7 @@
 // The Android app's side of the one-button test, with a stand-in for the phone's radio. Run after tests/start.sh.
 const {chromium}=require(process.env.PW||'/opt/npm-tools/node_modules/playwright'),fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const R=path.join(__dirname,'..'),S=process.env.SHOTS||'/tmp',psql=(...a)=>execFileSync('psql',['-h','/tmp','-p','5544','-U','postgres','-At',...a]).toString().trim(),sql=q=>psql('-c',q);
-const http=require('http'),M={html:'text/html',js:'text/javascript',css:'text/css',png:'image/png',woff2:'font/woff2',webmanifest:'application/manifest+json',txt:'text/plain'};
+const http=require('http'),M={html:'text/html',js:'text/javascript',css:'text/css',png:'image/png',svg:'image/svg+xml',woff2:'font/woff2',webmanifest:'application/manifest+json',txt:'text/plain'};
 http.createServer((q,r)=>{const u=q.url.split('?')[0].replace('/app/','/');if(u.startsWith('/rest/v1/')){const p=http.request({port:5545,path:q.url.slice(8),method:q.method,headers:{'content-type':'application/json'}},x=>{r.writeHead(x.statusCode,x.headers);x.pipe(r)});p.on('error',()=>{});return q.pipe(p)}
  if(u==='/config.js'){r.setHeader('content-type',M.js);return r.end("window.WT_CONFIG={url:'http://localhost:8201',key:'sb_publishable_test',practice:true}")}const f=R+'/docs'+(u==='/'?'/index.html':u);if(!fs.existsSync(f)){r.statusCode=404;return r.end()}r.setHeader('content-type',M[f.split('.').pop()]||'application/octet-stream');r.end(fs.readFileSync(f))}).listen(8201);
 let ok=0,bad=0;const T=(n,c,x='')=>{c?ok++:(bad++,console.log('FAIL',n,x))},errs=[],last=()=>JSON.parse(sql("select data from app.docs where coll='readings' and data is not null order by seq desc limit 1"));

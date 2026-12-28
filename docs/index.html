@@ -5,7 +5,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="theme-color" content="#17181a"><meta name="apple-mobile-web-app-title" content="Wi-Fi tracker">
+<meta name="theme-color" content="#1b2250"><meta name="apple-mobile-web-app-title" content="Wi-Fi tracker">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <link rel="stylesheet" href="app.css">
 </head><body>
@@ -17,13 +17,15 @@
 <div id="practice" hidden>Practice version. Use made-up names only.</div>
 <div id="msg" role="status" hidden></div>
 <main>
-<section id="home"><div class="pad">
-<button class="tile main" id="test"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 13a10 10 0 0 1 13 0M9 16.8a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r="1.3"/></svg><span><b>Test the Wi-Fi</b><small id="h_test"></small></span></button>
-<div class="tiles"><button class="tile" data-tab="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.500-6s6.500 2 6.500 6M17 8v6M14 11h6"/></svg><span><b>Help a delegate</b><small id="h_help"></small></span></button>
-<button class="tile" data-tab="issues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19zM12 10v4.5"/><circle cx="12" cy="17.2" r=".7"/></svg><span><b>Problems</b><small id="h_issues"></small></span></button>
-<button class="tile" data-tab="rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11v17M3 21h18M16 8h3v13"/><circle cx="13" cy="13" r=".8"/></svg><span><b>Rooms</b><small id="h_rooms"></small></span></button>
-<button class="tile" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></svg><span><b>Map</b><small>See every spot</small></span></button></div>
-<button class="tile wide" data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4"/></svg><span><b>What needs attention</b><small id="h_report"></small></span></button>
+<section id="home"><div class="sky"><div class="rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<button class="sun" id="test"><svg class="arc" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96"/><circle id="arc" cx="100" cy="100" r="96" pathLength="100"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 13a10 10 0 0 1 13 0M9 16.8a5 5 0 0 1 6 0"/><circle cx="12" cy="20" r="1.3"/></svg><b>Test the Wi-Fi</b><small id="h_test"></small></button></div>
+<div class="pad"><div class="tiles">
+<button class="tile t-help" data-tab="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-4 3-6 6.5-6s6.5 2 6.5 6z"/><path d="M19 7v6M16 10h6"/></svg><span><b>Help a delegate</b><small id="h_help"></small></span></button>
+<button class="tile t-langs" data-tab="langs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h11v9H8l-3.5 3v-3H3z"/><path d="M17 9h4v8h-1.5v3L16 17h-5v-1.5M6 7.3h5M8.5 6v1.3M10.3 7.3C9.8 9 8.3 10.2 6.5 10.7M7 8.3c.7 1.2 1.8 2 3.3 2.400"/></svg><span><b>Languages</b><small id="h_langs"></small></span></button>
+<button class="tile t-map" data-tab="map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span><b>Map</b><small>See every spot</small></span></button>
+<button class="tile t-rooms" data-tab="rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h11v17z"/><path d="M2.5 21h19M16 8h3v13"/><circle cx="13" cy="13" r=".8"/></svg><span><b>Rooms</b><small id="h_rooms"></small></span></button>
+<button class="tile t-issues" data-tab="issues"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.2" r=".7"/></svg><span><b>Problems</b><small id="h_issues"></small></span></button>
+<button class="tile t-report" data-tab="report"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5z"/><path d="M8.5 8.5l1.2 1.2 2-2.2M8.5 14.5l1.2 1.2 2-2.2M14 9h2M14 15h2"/></svg><span><b>Report</b><small id="h_report"></small></span></button></div>
 <button class="inst" data-install hidden>Add this app to your Home Screen</button>
 </div></section>
 <section id="map" aria-label="Map">
@@ -39,7 +41,8 @@
 <div class="list" id="il"></div></div></section>
 <section id="help" hidden><div class="pad"><h2>Helping delegates connect</h2>
 <div class="big" id="hs"></div>
-<form id="hf"><fieldset><legend>Language</legend><div class="ch" id="hl"></div></fieldset><label id="holab" hidden>Which language?<input id="hother" maxlength="40"></label>
+<button type="button" id="hwho">Look up a country's languages</button>
+<form id="hf"><fieldset><legend>Language</legend><div class="ch" id="hl"></div></fieldset><label id="holab" hidden>Which language?<input id="hother" maxlength="40" list="hol" autocomplete="off"><datalist id="hol"></datalist></label>
 <fieldset><legend>Where did they get stuck?</legend><div class="ch" id="hk"></div></fieldset>
 <fieldset><legend>Result</legend><div class="ch"><label><input type="radio" name="hr" value="1"><span>Connected</span></label><label><input type="radio" name="hr" value="0"><span>Not yet</span></label></div></fieldset>
 <p class="err" id="he" role="alert"></p><div class="row"><button class="go gr">Log this person</button><button type="button" id="hu" hidden>Undo last</button></div>
@@ -48,10 +51,16 @@
 <details><summary>How to connect a phone</summary><ol><li>In Wi-Fi settings, choose <b>Complimentary Internet</b>.</li><li>Wait for the sign-in page. If it doesn't open, open the web browser and try any website.</li><li>First-time users create an account.</li><li>They must confirm their email address. If they can't open their email, they need mobile data or a helper's hotspot for this step.</li><li>Send a test message in the app they use to reach family.</li></ol><p class="mut">From the provider's published sheets, December 2026. Confirm these steps on site with the check below. The free network is listed for street level public spaces and meeting rooms, not the halls.</p></details>
 <details id="spd"><summary>Sign-in page check</summary><p class="mut" id="spl"></p><form id="sf">
 <label>Network name<input id="s_net" maxlength="60" placeholder="Complimentary Internet"></label>
-<label>Languages offered<textarea id="s_langs" maxlength="600" placeholder="List every language you see"></textarea></label>
+<button type="button" id="lchk2">Check which languages it offers</button>
 <div class="g2" id="sq"></div>
 <label>How long before it asks to sign in again?<input id="s_again" maxlength="80"></label>
 <label>Notes<textarea id="s_note" maxlength="1500"></textarea></label><p class="err" id="se" role="alert"></p><button class="go">Save check</button></form></details>
+</div></section>
+<section id="langs" hidden><div class="pad"><h2>Languages</h2>
+<div class="panel"><div id="ls"></div><button class="go" id="lchk">Check the splash page</button></div>
+<div><h3>Invited branches</h3><p class="mut">Tap one to see its languages.</p></div><div class="list" id="lb"></div>
+<div><h3>Help page plan</h3><p class="mut" id="lpn"></p></div><div id="lp"></div><button id="lcopy">Copy the language plan</button>
+<details><summary>Where this list comes from</summary><p>Each country's census or statistics office, and published language surveys, looked up in December 2026. The groups of countries come from published lists of what each branch cares for.</p><p>These are the languages people in each country use. They are not a count of delegates, so ask each branch what its delegates read best.</p><p>Deaf delegates: use the main written language plus a short signed video in their own sign language.</p></details>
 </div></section>
 <section id="report" hidden><div class="pad"><h2>Report</h2><div class="big" id="rs"></div>
 <div class="row"><button class="go" id="copy">Copy report</button><button id="csv" hidden>Download readings (CSV)</button></div><textarea id="rt" readonly hidden rows="10" aria-label="Report text"></textarea>
@@ -63,6 +72,7 @@
 <dialog id="dlg" aria-labelledby="dt"><div class="dh"><div><h2 id="dt"></h2><small id="ds"></small></div><button id="dx">Close</button></div><div class="db" id="body"></div></dialog></div>
 <script src="config.js"></script>
 <script src="speed.js"></script>
+<script src="lang.js"></script>
 <script src="app.js"></script>
 <script src="net.js"></script>
 </body></html>

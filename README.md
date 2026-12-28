@@ -45,3 +45,5 @@ Run `python3 build.py` after editing `docs/`, so phones pick up the new version.
 `android/` holds a small app that shows the same website and adds signal strength, channel and nearby Wi-Fi to each test, which a web page and an iPhone cannot read. Changes to `docs/` reach it without a new install. `android/build.sh` builds `docs/android/wifi-tracker.apk`. The signing key is kept outside this repository; without it, a changed app can only be installed after removing the old one.
 
 Tests: `./tests/start.sh; node tests/radio.test.js`
+
+Languages: `docs/lang.js` holds the 14 invited branches and their languages. Test with `./tests/start.sh; node tests/lang.test.js`. `node tests/look.js` takes a picture of every screen. `art/make.py` draws the skyline and background.
