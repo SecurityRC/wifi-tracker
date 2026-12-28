@@ -80,6 +80,7 @@ function pull() { return pulling ??= (async () => {
 /* the floor plan file holds the picture and where the rooms are */
 function venue(t) { try { const d = typeof t === 'string' ? JSON.parse(t) : t, n = v => v === undefined || Number.isFinite(v);
   if (!/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(d.img) || !(d.AR > .1 && d.AR < 10) || !Array.isArray(d.P) || !Array.isArray(d.R)) return null;
+  if (d.L !== undefined && !(Array.isArray(d.L) && d.L.length < 9 && d.L.every(l => typeof l.name === 'string' && [l.x, l.y, l.w, l.h].every(Number.isFinite)))) return null;
   if (!d.P.every(p => /^[\w-]{1,40}$/.test(p.id) && typeof p.name === 'string' && n(p.x) && n(p.y) && n(p.n)) || !d.R.every(r => r.length === 3 && r.every(Number.isFinite))) return null;
   return d; } catch { return null; } }
 async function setVenue(f) { try { const t = await f.text(); if (!venue(t)) return 'That is not a floor plan file for this app.'; const r = await rpc('wt_file_put', { p_id: 'venue', p_data: t }, 90000); if (r.err) return r.err === 'denied' ? 'Only an admin can do that.' : 'The file was not accepted.'; await kv.del('venue'); await pull(); const v = await kv.get('venue'); if (v) location.reload(); return 'Saved. It will appear after the next sync.'; } catch { return 'The upload did not finish. Try again when the connection is better.'; } }
